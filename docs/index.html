@@ -501,13 +501,16 @@ ql run --profile pinned.yaml --phase build   -- cargo test
 ql run --broker --verdicts v.jsonl --profile pinned.yaml -- ./my-agent build
 ql replay v.jsonl --profile tightened.yaml
 
-<span class="c"># verify the audit chain; print the attributed process tree for the run</span>
-ql audit verify audit.jsonl</pre>
+<span class="c"># verify the chain, then export an evidence bundle for the run</span>
+ql audit verify audit.jsonl
+ql audit export audit.jsonl --out bundle/</pre>
     </div>
 
     <p class="note"><b>Enforcement</b> is what the kernel refused. <b>Attribution</b> is the account of what ran and what it reached: each <span class="mono">execve</span> and each outbound connection tied back to the process that made it, assembled into a tree rooted at the agent. Egress attribution joins kernel connect events to the broker's verdicts on <span class="mono">(netns, source port)</span>, so a denied connection names the process that attempted it.</p>
 
-    <p class="note" style="margin-top:22px">The audit log is a hash chain: each record commits to its predecessor and to the policy that governed the run, so editing any record breaks the chain. Verification is a standalone <code>verify.py</code> using only the Python standard library — checking the evidence does not require running <span class="mono">ql</span>. Runs also export to OTLP, and <code>ql run --ci</code> with the bundled GitHub Action applies the same walls and writes the same record in a pipeline.</p>
+    <p class="note" style="margin-top:22px">The audit log is a hash chain: each record commits to its predecessor and to the policy that governed the run, so editing any record breaks the chain. An export bundle carries <span class="mono">records.jsonl</span>, a <span class="mono">manifest.json</span>, the tree as both <span class="mono">process-tree.md</span> and a self-contained <span class="mono">process-tree.html</span> — no CDN, no external fonts, nothing fetched when opened — and a standalone <code>verify.py</code> that uses only the Python standard library, so checking the evidence does not require running <span class="mono">ql</span>. Both renderings of the tree derive from one structure, so the page a reader opens and the file they verify cannot disagree.</p>
+
+    <p class="note" style="margin-top:22px">The tree is a view, not the evidence: the evidence is the chain that <code>verify.py</code> checks. Runs also export to OTLP (<code>--format otlp</code>), where each record carries its <span class="mono">seq</span> and <span class="mono">record_hash</span> so an investigator can return to the source log — an exported copy is not itself tamper-evident, since chain integrity spans the whole sequence and anything that reorders or samples breaks it. <code>ql run --ci</code> with the bundled GitHub Action applies the same walls and writes the same record in a pipeline.</p>
   </div>
 </section>
 
