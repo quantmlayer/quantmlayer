@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // scripts/lsm-loadtest/probe.bpf.c
 //
 // QuantmLayer — BPF-LSM load test programs (NON-ENFORCING, safe to run).
