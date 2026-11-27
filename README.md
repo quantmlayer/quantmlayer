@@ -381,13 +381,18 @@ Full contract: [docs/MACHINE-INTERFACE.md](docs/MACHINE-INTERFACE.md).
 
 Apache-2.0. See [LICENSE](LICENSE).
 
-One documented exception: [`scripts/lsm-enforce/enforce.bpf.c`](scripts/lsm-enforce/enforce.bpf.c)
-is **GPL-2.0-only**, because it uses the GPL-only kernel helper
-`bpf_ima_file_hash` and the kernel requires the loaded BPF object to declare a
-GPL-compatible license. That file is a standalone program loaded into the
-kernel at runtime — it is compiled to a BPF object, not linked into the `ql`
-binary — so the `ql` binary and every other file in this repository remain
-Apache-2.0. Third-party dependency licenses are inventoried in
+Two documented exceptions, both BPF programs:
+
+- [`scripts/lsm-enforce/enforce.bpf.c`](scripts/lsm-enforce/enforce.bpf.c) — the exec enforcer.
+- [`scripts/lsm-loadtest/probe.bpf.c`](scripts/lsm-loadtest/probe.bpf.c) — the non-enforcing load test.
+
+Both are **GPL-2.0-only**, for the same reason: each uses the GPL-only kernel
+helper `bpf_ima_file_hash`, and the kernel requires a BPF object calling a
+GPL-only helper to declare a GPL-compatible license — it refuses to load
+otherwise. Each is a standalone program loaded into the kernel at runtime,
+compiled to a BPF object rather than linked into the `ql` binary, so the `ql`
+binary and every other file in this repository remain Apache-2.0. Third-party
+dependency licenses are inventoried in
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 Contributions are accepted under the same terms with a required DCO sign-off —
