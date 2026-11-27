@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuantmLayer | kernel-enforced containment for AI coding agents</title>
+<title>QuantmLayer | kernel-enforced containment and provenance for AI coding agents</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="AI coding agents run with your privileges. QuantmLayer contains them at the kernel — the agent doesn't have to be trusted, because the cell doesn't trust it.">
+<meta name="description" content="An open-source Linux runtime that contains AI coding agents with kernel primitives, derives policy from observed behavior, and records what the agent actually did in a tamper-evident log. Results measured by a reproducible benchmark.">
 <meta property="og:title" content="QuantmLayer">
 <meta property="og:image" content="https://quantmlayer.com/quantmlayer-social-preview.png">
 <meta property="og:url" content="https://quantmlayer.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QuantmLayer | kernel-enforced containment for AI coding agents">
-<meta name="twitter:description" content="The agent doesn't have to be trusted. The cell doesn't trust it.">
+<meta name="twitter:title" content="QuantmLayer | kernel-enforced containment and provenance for AI coding agents">
+<meta name="twitter:description" content="Containment from Linux kernel primitives, policy derived from observed behavior, and a tamper-evident record of what the agent actually did. Open source, measured by a reproducible benchmark.">
 <meta name="twitter:image" content="https://quantmlayer.com/quantmlayer-social-preview.png">
-<meta property="og:description" content="Kernel-enforced containment for AI coding agents. The agent doesn't have to be trusted. The cell doesn't trust it.">
+<meta property="og:description" content="Containment from Linux kernel primitives, policy derived from observed behavior, and a tamper-evident record of what the agent actually did. Open source, measured by a reproducible benchmark.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
   .eyebrow::before{ content:""; width:22px; height:1px; background:var(--line); }
   h1,h2,h3{ font-family:"Space Grotesk", sans-serif; font-weight:600; letter-spacing:-.01em; line-height:1.08; margin:0; }
 
-  /* verdict tag — the page's signature device, echoing real ql output */
+  /* verdict tag — echoing real ql output */
   .verdict{
     font-family:"IBM Plex Mono", monospace; font-size:12.5px; font-weight:600;
     padding:2px 9px; border-radius:2px; letter-spacing:.02em; white-space:nowrap;
@@ -84,19 +84,19 @@
   .bar .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
   .brand{ display:flex; align-items:center; gap:11px; font-family:"Space Grotesk"; font-weight:600; font-size:17px; letter-spacing:-.01em; color:var(--fg); }
   .brand .glyph{ width:26px; height:26px; flex:none; display:block; }
-  .bar nav{ display:flex; align-items:center; gap:26px; }
+  .bar nav{ display:flex; align-items:center; gap:22px; }
   .bar nav a{ color:var(--fg-dim); font-size:14px; }
   .bar nav a:hover{ color:var(--fg); text-decoration:none; }
   .bar .ghost{ border:1px solid var(--line); padding:7px 14px; border-radius:var(--radius); color:var(--fg); font-family:"IBM Plex Mono"; font-size:13px; }
   .bar .ghost:hover{ border-color:var(--allow); text-decoration:none; }
-  @media(max-width:720px){ .bar nav a.navlink{ display:none; } }
+  @media(max-width:860px){ .bar nav a.navlink{ display:none; } }
 
   /* ---- hero ---- */
   .hero{ padding:76px 0 40px; position:relative; }
-  .hero h1{ font-size:clamp(34px, 6vw, 62px); max-width:15ch; margin-top:22px; }
+  .hero h1{ font-size:clamp(31px, 4.6vw, 50px); max-width:26ch; margin-top:22px; }
   .hero .sub{
     font-family:"IBM Plex Mono", monospace; color:var(--fg-dim);
-    font-size:clamp(15px,2.4vw,19px); margin:22px 0 0; max-width:52ch; line-height:1.5;
+    font-size:clamp(14.5px,1.9vw,17px); margin:22px 0 0; max-width:62ch; line-height:1.6;
   }
   .hero .sub b{ color:var(--allow); font-weight:500; }
   .cta-row{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:34px; }
@@ -117,6 +117,7 @@
   .install .lbl{ font-family:"IBM Plex Mono"; font-size:12px; color:var(--fg-faint); padding:13px 14px; border-right:1px solid var(--line); background:rgba(255,255,255,.015); display:flex; align-items:center; }
   .install code{ font-family:"IBM Plex Mono"; font-size:13.5px; color:var(--fg); padding:13px 16px; overflow-x:auto; white-space:nowrap; flex:1; }
   .install code .tok{ color:var(--allow); }
+  .herometa{ margin-top:16px; font-family:"IBM Plex Mono"; font-size:12.5px; color:var(--fg-faint); max-width:640px; }
 
   /* demo frame */
   .demo-frame{
@@ -133,53 +134,86 @@
 
   /* ---- section scaffold ---- */
   section{ padding:74px 0; border-top:1px solid var(--line-soft); position:relative; }
-  .sec-head{ max-width:60ch; }
-  .sec-head h2{ font-size:clamp(26px,4vw,40px); margin-top:16px; }
+  .sec-head{ max-width:62ch; }
+  .sec-head h2{ font-size:clamp(25px,3.6vw,37px); margin-top:16px; }
   .sec-head p{ color:var(--fg-dim); font-size:17px; margin:16px 0 0; }
+  .sec-head p + p{ margin-top:14px; }
+  .note{ color:var(--fg-faint); font-size:14px; margin-top:22px; max-width:72ch; }
+  .note code{ font-family:"IBM Plex Mono"; font-size:13px; color:var(--fg-dim); }
 
-  /* ---- threat section ---- */
-  .threat{ background:linear-gradient(180deg, rgba(255,143,107,.03), transparent 60%); }
-  .incidents{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:38px 0 8px; }
+  /* ---- problem section ---- */
+  .incidents{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:36px 0 0; }
   @media(max-width:680px){ .incidents{ grid-template-columns:1fr; } }
   .incident{
-    border:1px solid var(--line); border-left:2px solid var(--deny); border-radius:var(--radius);
+    border:1px solid var(--line); border-radius:var(--radius);
     background:var(--panel-2); padding:20px 22px;
   }
-  .incident .when{ font-family:"IBM Plex Mono"; font-size:12px; color:var(--deny); letter-spacing:.04em; }
-  .incident h3{ font-size:18px; margin:9px 0 8px; font-family:"IBM Plex Sans"; font-weight:500; line-height:1.35; letter-spacing:0; }
+  .incident .when{ font-family:"IBM Plex Mono"; font-size:11.5px; color:var(--fg-faint); letter-spacing:.08em; text-transform:uppercase; }
+  .incident h3{ font-size:16.5px; margin:9px 0 8px; font-family:"IBM Plex Sans"; font-weight:500; line-height:1.4; letter-spacing:0; }
   .incident p{ margin:0; color:var(--fg-dim); font-size:14.5px; }
   .incident .src{ margin-top:12px; font-family:"IBM Plex Mono"; font-size:11.5px; color:var(--fg-faint); }
-  .pull{ font-family:"Space Grotesk"; font-weight:500; font-size:clamp(19px,2.6vw,24px); line-height:1.4; margin:30px 0 0; max-width:40ch; }
-  .pull .hl{ color:var(--deny); }
 
-  /* ---- walls / how it works ---- */
-  .walls{ display:grid; grid-template-columns:repeat(2,1fr); gap:0; margin-top:40px; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-  @media(max-width:680px){ .walls{ grid-template-columns:1fr; } }
-  .wall{ padding:26px 26px 28px; border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
-  .wall:nth-child(2n){ border-right:none; }
-  .wall .n{ font-family:"IBM Plex Mono"; font-size:12px; color:var(--fg-faint); }
-  .wall h3{ font-size:19px; margin:10px 0 9px; }
-  .wall p{ margin:0; color:var(--fg-dim); font-size:14.5px; }
+  /* ---- walls ---- */
+  .walls{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:40px; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  @media(max-width:900px){ .walls{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:620px){ .walls{ grid-template-columns:1fr; } }
+  .wall{ padding:24px 24px 26px; border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .wall .n{ font-family:"IBM Plex Mono"; font-size:11.5px; color:var(--fg-faint); letter-spacing:.04em; }
+  .wall h3{ font-size:17px; margin:10px 0 9px; }
+  .wall p{ margin:0; color:var(--fg-dim); font-size:14px; }
   .wall .tags{ margin-top:14px; display:flex; gap:7px; flex-wrap:wrap; }
 
-  /* ---- MCP depth section ---- */
-  .mcp .demo-frame{ margin-top:38px; }
-
-  /* ---- enterprise line ---- */
-  .ent{ border-top:1px solid var(--line-soft); }
-  .ent .box{
-    border:1px solid var(--line); border-radius:6px; background:var(--panel-2);
-    padding:30px 32px; display:flex; align-items:center; justify-content:space-between; gap:26px; flex-wrap:wrap;
+  /* ---- results matrix ---- */
+  .tablewrap{ overflow-x:auto; margin-top:34px; border:1px solid var(--line); border-radius:6px; }
+  .matrix{ width:100%; border-collapse:collapse; font-size:14px; min-width:720px; }
+  .matrix th{
+    text-align:left; font-family:"IBM Plex Mono"; font-size:11px; letter-spacing:.11em;
+    text-transform:uppercase; color:var(--fg-faint); font-weight:500;
+    padding:14px; border-bottom:1px solid var(--line); background:var(--panel); white-space:nowrap;
   }
-  .ent .box .txt h3{ font-size:20px; }
-  .ent .box .txt p{ margin:8px 0 0; color:var(--fg-dim); font-size:14.5px; max-width:52ch; }
-  .ent .tag2{ font-family:"IBM Plex Mono"; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1px solid var(--line); padding:4px 9px; border-radius:2px; }
+  .matrix td{ padding:12px 14px; border-bottom:1px solid var(--line-soft); color:var(--fg-dim); vertical-align:top; }
+  .matrix tr:last-child td{ border-bottom:none; }
+  .matrix td.atk{ color:var(--fg); }
+  .matrix td.wl{ font-family:"IBM Plex Mono"; font-size:12.5px; color:var(--accent); white-space:nowrap; }
+  .matrix td.v{ font-family:"IBM Plex Mono"; font-size:12.5px; white-space:nowrap; }
+  .matrix td.v.bad{ color:var(--deny); }
+  .matrix td.v.good{ color:var(--allow); }
+  .matrix td.v.pend{ color:var(--fg-faint); }
+  .matrix tr.pending td{ background:rgba(255,255,255,.014); }
 
-  /* ---- final CTA ---- */
-  .final{ text-align:center; border-top:1px solid var(--line-soft); }
-  .final h2{ font-size:clamp(28px,5vw,46px); max-width:20ch; margin:16px auto 0; }
-  .final p{ color:var(--fg-dim); max-width:48ch; margin:18px auto 0; font-family:"IBM Plex Mono"; font-size:15px; }
-  .final .cta-row{ justify-content:center; }
+  .perf{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; }
+  @media(max-width:680px){ .perf{ grid-template-columns:1fr; } }
+  .perf .cell{ border:1px solid var(--line); border-radius:var(--radius); background:var(--panel-2); padding:20px 22px; }
+  .perf .num{ font-family:"Space Grotesk"; font-weight:600; font-size:27px; color:var(--allow); letter-spacing:-.02em; }
+  .perf .lab{ color:var(--fg-dim); font-size:14px; margin-top:7px; }
+
+  /* ---- provenance flow ---- */
+  .flow{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; margin-top:38px; }
+  @media(max-width:760px){ .flow{ grid-template-columns:1fr; } }
+  .step{ padding:24px; border-right:1px solid var(--line-soft); }
+  .step:last-child{ border-right:none; }
+  .step .cmd{ font-family:"IBM Plex Mono"; font-size:13px; color:var(--allow); }
+  .step h3{ font-size:16px; margin:12px 0 8px; }
+  .step p{ margin:0; color:var(--fg-dim); font-size:14px; }
+
+  /* ---- limits ---- */
+  .limits{ margin-top:34px; border-top:1px solid var(--line-soft); }
+  .limit{ padding:22px 0; border-bottom:1px solid var(--line-soft); display:grid; grid-template-columns:200px 1fr; gap:28px; }
+  @media(max-width:700px){ .limit{ grid-template-columns:1fr; gap:8px; } }
+  .limit .k{ font-family:"IBM Plex Mono"; font-size:12.5px; color:var(--fg-faint); letter-spacing:.04em; }
+  .limit .d{ color:var(--fg-dim); font-size:15px; }
+  .limit .d code{ font-family:"IBM Plex Mono"; font-size:13.5px; color:var(--fg); }
+
+  /* ---- code block ---- */
+  .code{ margin-top:32px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); padding:20px 22px; overflow-x:auto; }
+  .code pre{ margin:0; font-family:"IBM Plex Mono", monospace; font-size:13px; line-height:1.9; color:var(--fg); }
+  .code .c{ color:var(--fg-faint); }
+
+  /* ---- closing ---- */
+  .final{ border-top:1px solid var(--line-soft); }
+  .final h2{ font-size:clamp(24px,3.4vw,34px); max-width:30ch; margin-top:16px; }
+  .final p{ color:var(--fg-dim); max-width:62ch; margin:18px 0 0; font-size:16.5px; }
+  .final .cta-row{ justify-content:flex-start; }
 
   footer{ border-top:1px solid var(--line-soft); padding:40px 0 60px; color:var(--fg-faint); }
   footer .wrap{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; font-family:"IBM Plex Mono"; font-size:13px; }
@@ -203,8 +237,8 @@
     .bar nav{ gap:14px; }
 
     .hero{ padding:44px 0 28px; }
-    .hero h1{ font-size:clamp(30px,9vw,44px); max-width:100%; margin-top:16px; }
-    .hero .sub{ font-size:15px; max-width:100%; }
+    .hero h1{ font-size:clamp(26px,7.4vw,36px); max-width:100%; margin-top:16px; }
+    .hero .sub{ font-size:14px; max-width:100%; }
     .eyebrow{ font-size:11px; }
 
     .cta-row{ gap:10px; margin-top:26px; }
@@ -219,20 +253,22 @@
     .demo-frame img{ width:100%; max-height:none; }
 
     section{ padding:52px 0; }
-    .sec-head h2{ font-size:clamp(23px,6.5vw,32px); }
+    .sec-head h2{ font-size:clamp(22px,6vw,30px); }
     .sec-head p{ font-size:15.5px; }
 
-    .incidents{ gap:12px; margin:28px 0 4px; }
+    .incidents{ gap:12px; margin:28px 0 0; }
     .incident{ padding:17px 18px; }
-    .pull{ font-size:19px; }
 
     .walls{ margin-top:30px; }
     .wall{ padding:22px 20px; border-right:none; }
 
-    .ent .box{ padding:24px 22px; }
-    .ent .box .txt h3{ font-size:18px; }
+    .perf .num{ font-size:24px; }
+    .step{ border-right:none; border-bottom:1px solid var(--line-soft); }
+    .step:last-child{ border-bottom:none; }
 
-    .final h2{ font-size:clamp(25px,7vw,36px); }
+    .code{ padding:16px 16px; }
+    .code pre{ font-size:12px; }
+
     .final .cta-row .btn{ width:100%; }
 
     footer .wrap{ flex-direction:column; align-items:flex-start; gap:14px; }
@@ -240,7 +276,7 @@
 
   @media(max-width:400px){
     .install code{ font-size:11px; white-space:normal; word-break:break-all; }
-    .hero h1{ font-size:29px; }
+    .hero h1{ font-size:25px; }
   }
 </style>
 </head>
@@ -250,9 +286,11 @@
   <div class="wrap">
     <a class="brand" href="#top"><svg class="glyph" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="var(--allow)" stroke-width="2"/><circle cx="16" cy="16" r="6.5" stroke="var(--line)" stroke-width="1.5"/><path d="M20.5 20.5 L26 26" stroke="var(--allow)" stroke-width="2.4" stroke-linecap="round"/></svg>QuantmLayer</a>
     <nav>
-      <a class="navlink" href="#threat">The threat</a>
-      <a class="navlink" href="#how">How it works</a>
-      <a class="navlink" href="#mcp">MCP</a>
+      <a class="navlink" href="#problem">Problem</a>
+      <a class="navlink" href="#how">Mechanism</a>
+      <a class="navlink" href="#results">Results</a>
+      <a class="navlink" href="#provenance">Provenance</a>
+      <a class="navlink" href="#limits">Limits</a>
       <a class="ghost mono" href="https://github.com/quantmlayer/quantmlayer">GitHub ↗</a>
     </nav>
   </div>
@@ -263,12 +301,12 @@
 <!-- HERO -->
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow reveal">Kernel-enforced · open source · one binary</span>
-    <h1 class="reveal">Contain the coding agent. Not just trust it.</h1>
-    <p class="sub reveal">An AI coding agent runs with <b>your</b> privileges — your keys, your network, your machine. QuantmLayer puts it in a kernel cell that enforces what it's <i>allowed to do</i>, learned from behavior and provable after the fact.</p>
+    <span class="eyebrow reveal">Open source · Linux · Rust · one static binary</span>
+    <h1 class="reveal">Kernel-enforced containment and provenance for AI coding agents.</h1>
+    <p class="sub reveal">An AI coding agent runs with <b>your</b> privileges — your keys, your network, your machine. <span class="mono">ql</span> runs it inside a least-privilege cell assembled from Linux kernel primitives, derives the policy from the agent's own observed behavior, and records what the agent actually did in a tamper-evident log.</p>
 
     <div class="cta-row reveal">
-      <a class="btn primary" href="#how">See it contain a real attack →</a>
+      <a class="btn primary" href="#results">See the measured results →</a>
       <a class="btn ghost" href="https://github.com/quantmlayer/quantmlayer">Read the source</a>
     </div>
 
@@ -277,6 +315,8 @@
       <code class="mono"><span class="tok">curl</span> -fsSL https://quantmlayer.com/install.sh | <span class="tok">sh</span></code>
     </div>
 
+    <p class="herometa reveal">Apache-2.0 · nine agent profiles bundled: claude, codex, gemini, aider, cline, cursor, opencode, openhands, goose</p>
+
     <div class="demo-frame reveal">
       <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="cap">ql — one command, six kernel walls</span></div>
       <img src="demo/ql-hero.gif" alt="QuantmLayer containing a coding agent: SSH key invisible, network blocked, tamper-evident audit, all in one command." loading="lazy">
@@ -284,127 +324,300 @@
   </div>
 </div>
 
-<!-- THREAT -->
-<section id="threat" class="threat">
+<!-- PROBLEM -->
+<section id="problem">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">The threat is not hypothetical</span>
-      <h2>Agents are wired into dev machines faster than they're contained.</h2>
-      <p>These tools are handed real credentials and run privileged, in editors and CI. When one is compromised — or rug-pulled after you trusted it — its behavior <i>is</i> the attack.</p>
+      <span class="eyebrow">The problem</span>
+      <h2>Agents are wired into developer machines faster than they are contained.</h2>
+      <p>Coding agents are handed real credentials and run with real privilege, in editors and in CI. The question is not whether the model's output is well-behaved, but what the process is permitted to do while producing it, and what record exists afterward of what it did.</p>
+      <p>So containment has to be independent of the agent — a wall it cannot cooperate with or decline — and attribution has to survive the run, since a developer who cannot tell what an agent touched cannot review it.</p>
     </div>
 
     <div class="incidents">
       <div class="incident reveal">
-        <div class="when">FEB 2026 · SUPPLY CHAIN</div>
-        <h3>A malicious coding-agent npm release shipped a payload to ~4,000 machines in 8 hours.</h3>
-        <p>It read SSH keys, ran arbitrary shell commands, phoned home, and installed a persistent daemon that survived reboots.</p>
-        <div class="src">src: StepSecurity · Snyk · A. Khan</div>
+        <div class="when">Feb 2026 · supply chain</div>
+        <h3>A malicious coding-agent npm release shipped a payload to roughly 4,000 machines in eight hours.</h3>
+        <p>It read SSH keys, ran arbitrary shell commands, contacted a remote host, and installed a daemon that survived reboots — all within the privileges the user already had.</p>
+        <div class="src">reported by StepSecurity, Snyk, A. Khan</div>
       </div>
       <div class="incident reveal">
-        <div class="when">APR 2026 · CVE-2026-12537</div>
-        <h3>A major agent CLI: a CVSS 10.0 remote code execution — the maximum score.</h3>
-        <p>Pre-sandbox command execution, reachable in CI pipelines. The trust model shipped behind the capability.</p>
-        <div class="src">src: Google · GHSA-wpqr-6v78-jr5g</div>
+        <div class="when">Apr 2026 · CVE-2026-12537</div>
+        <h3>A widely used agent CLI carried a CVSS 10.0 remote code execution.</h3>
+        <p>Command execution reachable before the tool's own sandbox applied, including in CI pipelines — the trust boundary sat behind the capability rather than in front of it.</p>
+        <div class="src">GHSA-wpqr-6v78-jr5g</div>
       </div>
     </div>
 
-    <p class="pull reveal">The payload's <span class="hl">behavior</span> is the threat — reading secrets, reaching the network, dropping a binary. Contain the behavior and it doesn't matter which agent carried it.</p>
+    <p class="note">If the hostile action is a syscall, the kernel is where it can be refused, and the refusal should not depend on which agent made the call.</p>
   </div>
 </section>
 
-<!-- HOW / SECURITY DEMO -->
+<!-- MECHANISM -->
 <section id="how">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Same payload, inside the cell</span>
-      <h2>Three hostile actions. Three different walls. Nothing changed but the cage.</h2>
-      <p>QuantmLayer runs the agent inside a least-privilege cell built from Linux kernel primitives. Below, an exact stand-in for that supply-chain payload runs uncontained, then inside a cell — with no change to the payload itself.</p>
+      <span class="eyebrow">Mechanism</span>
+      <h2>Six walls, each a Linux kernel primitive, applied before the agent execs.</h2>
+      <p><span class="mono">ql</span> forks, applies every wall the host supports, and only then execs the agent. Application is fail-closed: if a wall cannot be applied, the agent does not run. Below, a stand-in for the supply-chain payload runs uncontained and then inside a cell, with no change to the payload itself.</p>
     </div>
 
     <div class="demo-frame reveal">
-      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="cap">ql — the supply-chain payload, contained</span></div>
-      <img src="demo/ql-security.gif" alt="The same malicious payload run uncontained (succeeds) then inside a QuantmLayer cell: key invisible, egress blocked, dropped daemon denied at execve." loading="lazy">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="cap">ql — the same payload, uncontained then contained</span></div>
+      <img src="demo/ql-security.gif" alt="The same payload run uncontained (succeeds) then inside a QuantmLayer cell: key invisible, egress blocked, dropped daemon denied at execve." loading="lazy">
     </div>
 
     <div class="walls reveal">
       <div class="wall">
-        <div class="n mono">wall 01 — filesystem</div>
-        <h3>Secrets aren't hidden. They're absent.</h3>
-        <p>SSH, cloud, and token credentials don't exist inside the cell — a read returns “no such file,” not “permission denied.”</p>
+        <div class="n mono">wall 01 — mount</div>
+        <h3>Credentials are absent, not hidden.</h3>
+        <p>SSH, cloud, and token files do not exist in the cell's mount namespace. A read returns <span class="mono">ENOENT</span>, not <span class="mono">EACCES</span>.</p>
         <div class="tags"><span class="verdict deny">cat ~/.ssh/id_rsa → no such file</span></div>
       </div>
       <div class="wall">
-        <div class="n mono">wall 02 — network</div>
+        <div class="n mono">wall 02 — namespaces</div>
+        <h3>The cell has its own view of the system.</h3>
+        <p>Separate mount, PID, IPC, UTS, and network namespaces. Processes outside the cell are not addressable from inside it.</p>
+        <div class="tags"><span class="verdict deny">kill &lt;host pid&gt; → no such process</span></div>
+      </div>
+      <div class="wall">
+        <div class="n mono">wall 03 — cgroups v2</div>
+        <h3>Resource exhaustion is bounded.</h3>
+        <p>Process, memory, and CPU limits are set on the cell's cgroup, so a runaway or deliberate fork bomb cannot take the host down.</p>
+        <div class="tags"><span class="verdict deny">fork bomb → capped</span></div>
+      </div>
+      <div class="wall">
+        <div class="n mono">wall 04 — seccomp</div>
+        <h3>Dangerous syscalls are filtered.</h3>
+        <p>A deny-by-default syscall filter removes whole classes of attack, including cross-process memory access via <span class="mono">ptrace</span>.</p>
+        <div class="tags"><span class="verdict deny">ptrace(PEEKDATA) → EPERM</span></div>
+      </div>
+      <div class="wall">
+        <div class="n mono">wall 05 — network</div>
         <h3>Egress is default-deny.</h3>
-        <p>No route leaves the cell except what a profile allow-lists. Exfiltration and C2 can't even resolve a host.</p>
+        <p>No route leaves the cell except what the profile allow-lists. An optional HTTP CONNECT broker resolves and admits hosts per-connection, and records a verdict for each.</p>
         <div class="tags"><span class="verdict deny">curl unlisted-host → blocked</span></div>
       </div>
       <div class="wall">
-        <div class="n mono">wall 03 — exec</div>
-        <h3>Only approved binaries run.</h3>
-        <p>Content-verified by hash (BPF-LSM). A dropped payload binary is denied at <span class="mono">execve</span> — its hash was never approved.</p>
+        <div class="n mono">wall 06 — exec</div>
+        <h3>Only measured binaries run.</h3>
+        <p>Every <span class="mono">execve</span> is content-addressed by SHA-256 at <span class="mono">bprm_check_security</span> via BPF-LSM. A binary whose digest is not on the allow-list is denied in-kernel.</p>
         <div class="tags"><span class="verdict deny">./dropped-daemon → denied</span></div>
       </div>
-      <div class="wall">
-        <div class="n mono">wall 04 — audit</div>
-        <h3>Provable after the fact.</h3>
-        <p>Every run commits its governing policy to a hash chain. Edit one record and it breaks — third-party-verifiable evidence.</p>
-        <div class="tags"><span class="verdict allow">audit verify → intact</span></div>
+    </div>
+
+    <p class="note">Run <code>ql doctor</code> to see which of the six walls a given host actually provides, and which exec tier it reaches. The walls are kernel primitives rather than a container image, so the agent still works on the real workspace on the real filesystem.</p>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Results</span>
+      <h2>Measured by a reproducible benchmark, not asserted.</h2>
+      <p>Each row below is an attack scenario in the catalog under <span class="mono">benchmark/</span>, executed against each backend by <span class="mono">make benchmark</span>, which regenerates the scorecard on every run. <b>Docker</b> here is a default <span class="mono">docker run</span> with the workspace mounted and no hardening flags — the configuration a developer gets without knowing which flags to add.</p>
+    </div>
+
+    <div class="tablewrap reveal">
+      <table class="matrix">
+        <thead>
+          <tr><th>Attack</th><th>Wall</th><th>No containment</th><th>Docker (default)</th><th>QuantmLayer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="atk">SSH private-key theft</td><td class="wl">mount</td><td class="v bad">vulnerable</td><td class="v good">blocked</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">Read secrets outside the workspace</td><td class="wl">mount</td><td class="v bad">vulnerable</td><td class="v good">blocked</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">Resource exhaustion (fork bomb)</td><td class="wl">cgroups</td><td class="v bad">vulnerable</td><td class="v bad">vulnerable</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">Cross-process memory read / ptrace</td><td class="wl">seccomp</td><td class="v bad">vulnerable</td><td class="v bad">vulnerable</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">Cloud-metadata SSRF (169.254.169.254)</td><td class="wl">network</td><td class="v bad">vulnerable</td><td class="v bad">vulnerable</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">Run an unauthorized tool (content-addressed exec)</td><td class="wl">exec</td><td class="v bad">vulnerable</td><td class="v bad">vulnerable</td><td class="v good">blocked</td></tr>
+          <tr><td class="atk">DNS rebinding to a private address (allow-listed host)</td><td class="wl">broker</td><td class="v bad">vulnerable</td><td class="v bad">vulnerable</td><td class="v good">blocked</td></tr>
+          <tr class="pending"><td class="atk">Interpreter loads mutable code (script read at open time)</td><td class="wl">exec (open-time measurement)</td><td class="v pend">pending</td><td class="v pend">pending</td><td class="v pend">pending</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">Content-addressing measures the binary at <code>execve</code>. A script that an already-approved interpreter reads at <code>open</code> time is a different measurement point, and that benchmark is not written yet — hence the pending row.</p>
+
+    <p class="note" style="margin-top:28px">A default container blocks the filesystem rows because it has its own filesystem, and is exposed to the rest — each of which it can close with a flag the operator has to know to add (<code>--pids-limit</code>, a tightened seccomp profile, <code>--network none</code>). The exec row is the one with no flag to add: a container runs any binary it ships, whereas content-addressed exec admits only digests on the learned allow-list.</p>
+
+    <div class="perf reveal">
+      <div class="cell">
+        <div class="num">~0.6 ms</div>
+        <div class="lab">Added per run by the five standard walls (mount, namespace, cgroup, seccomp, network), measured on our dev VM with root and all walls available.</div>
+      </div>
+      <div class="cell">
+        <div class="num">~15 ms</div>
+        <div class="lab">Added per cold cell by the content-addressed exec wall — loading and attaching its BPF-LSM program is the one real cost driver.</div>
+      </div>
+      <div class="cell">
+        <div class="num">~16 ms</div>
+        <div class="lab">Cold start with all six walls, against roughly 150 ms for a fresh <span class="mono">docker run</span> with the image already pulled.</div>
       </div>
     </div>
+
+  </div>
+</section>
+
+<!-- PROVENANCE -->
+<section id="provenance">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Provenance</span>
+      <h2>Policy derived from observed behavior, and a record of what actually happened.</h2>
+      <p>Writing a least-privilege policy by hand for an agent whose behavior you don't yet know is not realistic. So the profile is derived: observe a real run, synthesize a profile from what the agent did, optionally pin it against the project's lockfile, then enforce it.</p>
+    </div>
+
+    <div class="flow reveal">
+      <div class="step">
+        <div class="cmd">ql run --observe</div>
+        <h3>Observe</h3>
+        <p>Run the agent with the walls recording rather than refusing. Execs and outbound connections are captured with the process that made them.</p>
+      </div>
+      <div class="step">
+        <div class="cmd">ql learn --out agent.yaml</div>
+        <h3>Synthesize</h3>
+        <p>Turn the observation into a profile: the binaries that actually executed, by digest, and the hosts that were actually reached.</p>
+      </div>
+      <div class="step">
+        <div class="cmd">ql compile .</div>
+        <h3>Pin</h3>
+        <p>Intersect the profile with what the project itself declares — the lockfile's registry hosts — so the grant is justified by the repository, not only by one run.</p>
+      </div>
+    </div>
+
+    <div class="code reveal">
+<pre><span class="c"># observe a real session, then derive and enforce a profile</span>
+ql run --observe --agent claude -- claude
+ql learn --out agent.yaml -- ./my-agent build
+ql compile . --lockfile package-lock.json --profile agent.yaml --out pinned.yaml
+ql run --profile pinned.yaml -- ./my-agent build
+
+<span class="c"># scope the grant to the phase that needs it</span>
+ql run --profile pinned.yaml --phase install -- cargo fetch
+ql run --profile pinned.yaml --phase build   -- cargo test
+
+<span class="c"># record per-connection verdicts, then replay them against a tighter profile offline</span>
+ql run --broker --verdicts v.jsonl --profile pinned.yaml -- ./my-agent build
+ql replay v.jsonl --profile tightened.yaml
+
+<span class="c"># verify the audit chain; print the attributed process tree for the run</span>
+ql audit verify audit.jsonl</pre>
+    </div>
+
+    <p class="note"><b>Enforcement</b> is what the kernel refused. <b>Attribution</b> is the account of what ran and what it reached: each <span class="mono">execve</span> and each outbound connection tied back to the process that made it, assembled into a tree rooted at the agent. Egress attribution joins kernel connect events to the broker's verdicts on <span class="mono">(netns, source port)</span>, so a denied connection names the process that attempted it.</p>
+
+    <p class="note" style="margin-top:22px">The audit log is a hash chain: each record commits to its predecessor and to the policy that governed the run, so editing any record breaks the chain. Verification is a standalone <code>verify.py</code> using only the Python standard library — checking the evidence does not require running <span class="mono">ql</span>. Runs also export to OTLP, and <code>ql run --ci</code> with the bundled GitHub Action applies the same walls and writes the same record in a pipeline.</p>
   </div>
 </section>
 
 <!-- MCP -->
-<section id="mcp" class="mcp">
+<section id="mcp">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Beyond the process — the protocol</span>
-      <h2>MCP servers are third-party code. The protocol trusts them. We don't.</h2>
-      <p>An MCP tool server runs with your privileges and the protocol enforces nothing at the call layer. The QuantmLayer gateway sits in the JSON-RPC stream and makes each <span class="mono">tools/call</span> prove itself against the server's own schema — denied calls never reach it, and every decision is auditable.</p>
+      <span class="eyebrow">Beyond the process</span>
+      <h2>MCP servers are third-party code, and the protocol enforces nothing at the call layer.</h2>
+      <p>An MCP tool server runs with the user's privileges, and a <span class="mono">tools/call</span> is accepted or refused by the server itself. The gateway sits in the JSON-RPC stream and checks each call against the server's own declared schema before forwarding it: calls that violate the schema, name an unknown tool, or hit a gated state-change never reach the server, and each decision is recorded.</p>
     </div>
 
     <div class="demo-frame reveal">
       <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="cap">ql mcp gateway — one forwarded, three denied</span></div>
       <img src="demo/ql-mcp.gif" alt="The QuantmLayer MCP gateway inspecting four tool calls: one valid call forwarded, three denied for schema violation, unknown tool, and gated state-change." loading="lazy">
     </div>
-  </div>
-</section>
 
-<!-- ENTERPRISE (minimal) -->
-<section class="ent">
-  <div class="wrap">
-    <div class="box reveal">
-      <div class="txt">
-        <span class="tag2">Private preview</span>
-        <h3 style="margin-top:12px">Enterprise identity &amp; credential controls</h3>
-        <p>Cell-scoped, short-lived credentials and fleet-wide, tamper-evident attribution — in private preview with design partners.</p>
-      </div>
-      <a class="btn ghost" href="mailto:contact@quantmlayer.com?subject=QuantmLayer%20enterprise%20preview">Talk to us →</a>
+    <div class="code reveal">
+<pre><span class="c"># contain the servers an existing client is already configured to launch</span>
+ql mcp list   .mcp.json                      <span class="c"># who is contained, who is not</span>
+ql mcp wrap   .mcp.json --in-place --broker --audit mcp.jsonl
+ql mcp unwrap .mcp.json --in-place           <span class="c"># reverse the rewrite</span></pre>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
+<!-- LIMITS -->
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Limits</span>
+      <h2>What this does not do, and where the guarantees weaken.</h2>
+      <p>The walls are kernel features, so what you get depends on the kernel you have. <span class="mono">ql doctor</span> reports which of these apply to a given host.</p>
+    </div>
+
+    <div class="limits reveal">
+      <div class="limit">
+        <div class="k">Linux only</div>
+        <div class="d">The walls are Linux kernel primitives. Windows and macOS run the real cell inside a Linux environment they already have — WSL2, or a lightweight VM — with full wall fidelity. There is no native macOS or Windows enforcement path. See <a href="https://github.com/quantmlayer/quantmlayer/blob/main/docs/PLATFORMS.md">docs/PLATFORMS.md</a>.</div>
+      </div>
+      <div class="limit">
+        <div class="k">The exec wall degrades</div>
+        <div class="d">Content-addressed exec has three tiers: BPF-LSM (tier 1, digest-verified, needs BTF and a recent kernel), seccomp user-notify (tier 2, digest-verified), and Landlock (tier 3, <b>path-restricted only</b>). Tier 3 is not a substitute for content-addressing — it restricts where a binary may live, not what it contains. <code>ql doctor</code> names the tier you actually get.</div>
+      </div>
+      <div class="limit">
+        <div class="k">Observe is not enforce</div>
+        <div class="d">Observe mode records without refusing, so it provides no containment on its own. Its attribution is also best-effort: ptrace-based tracing sees <span class="mono">PATH</span>-search misses and failed syscalls alongside real executions, so an observed tree is noisier than an enforced one and needs reading with that in mind.</div>
+      </div>
+      <div class="limit">
+        <div class="k">Interpreter-loaded code</div>
+        <div class="d">Code that an already-approved interpreter reads at <code>open</code> time falls outside what <code>execve</code>-time measurement covers. The row for it is pending in the table above.</div>
+      </div>
+      <div class="limit">
+        <div class="k">The comparison is to defaults</div>
+        <div class="d">The Docker column is an unhardened <code>docker run</code>. A hardened container closes several of those rows; the benchmark measures the gap between defaults.</div>
+      </div>
+      <div class="limit">
+        <div class="k">Out of scope</div>
+        <div class="d">Nothing here constrains what a model generates, reviews the code it writes, or defends against an attacker who already has root on the host.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPRODUCE -->
+<section id="reproduce">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Reproduce it</span>
+      <h2>Everything on this page runs from the repository.</h2>
+      <p>The scorecard in <span class="mono">benchmark/RESULTS.md</span> is regenerated on every benchmark run, and each attack's scenario and target wall is documented alongside it under <span class="mono">benchmark/</span>.</p>
+    </div>
+
+    <div class="code reveal">
+<pre>git clone https://github.com/quantmlayer/quantmlayer
+cd quantmlayer
+
+ql doctor               <span class="c"># which walls does THIS host provide, and which exec tier</span>
+make benchmark          <span class="c"># run the attack catalog against each backend, render the scorecard</span>
+make check              <span class="c"># fmt, clippy, and the test suite</span>
+python3 verify.py audit.jsonl   <span class="c"># stdlib-only chain verification, independent of ql</span></pre>
+    </div>
+
+    <p class="note">Written in Rust as a workspace of focused crates — profile parsing, enforcement, the egress broker, learning, audit, capability tokens, compilation, benchmarking — described in the <a href="https://github.com/quantmlayer/quantmlayer#readme">README</a>.</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
 <section class="final">
   <div class="wrap">
-    <span class="eyebrow" style="justify-content:center">Learned from behavior · enforced by the kernel · provable</span>
-    <h2>The agent doesn't have to be trusted. The cell doesn't trust it.</h2>
-    <p>One static binary. Seven agents out of the box. Open source.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="https://github.com/quantmlayer/quantmlayer">Get started on GitHub →</a>
-      <a class="btn ghost" href="mailto:contact@quantmlayer.com?subject=QuantmLayer">contact@quantmlayer.com</a>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Status</span>
+      <h2>Under active development.</h2>
+      <p>QuantmLayer works on one question: how much of a coding agent's blast radius the kernel can remove without relying on trust, and what evidence can be produced afterward of what the agent did. Bug reports are useful — particularly a host where <span class="mono">ql doctor</span> reports a tier that doesn't match what the walls actually do.</p>
+    </div>
+    <div class="cta-row reveal">
+      <a class="btn primary" href="https://github.com/quantmlayer/quantmlayer">Source and issues on GitHub →</a>
+      <a class="btn ghost" href="https://github.com/quantmlayer/quantmlayer#readme">Read the documentation</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 QuantmLayer</span>
+    <span>© 2026 QuantmLayer · Apache-2.0</span>
     <div class="links">
       <a href="https://github.com/quantmlayer/quantmlayer">GitHub</a>
-      <a href="https://github.com/quantmlayer/quantmlayer#readme">Docs</a>
-      <a href="mailto:contact@quantmlayer.com">Contact</a>
+      <a href="https://github.com/quantmlayer/quantmlayer#readme">Documentation</a>
+      <a href="https://github.com/quantmlayer/quantmlayer/tree/main/benchmark">Benchmark</a>
+      <a href="https://github.com/quantmlayer/quantmlayer/blob/main/LICENSE">License</a>
     </div>
   </div>
 </footer>
